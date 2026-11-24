@@ -1,4 +1,4 @@
-const DATABASE_VERSION = 1
+const DATABASE_VERSION = 2
 let databaseName: string | null = null
 
 export const STORE_NAMES = {
@@ -6,6 +6,7 @@ export const STORE_NAMES = {
   rounds: 'rounds',
   roundQuestions: 'roundQuestions',
   scoreEvents: 'scoreEvents',
+  meta: 'meta',
 } as const
 
 export function configureDatabase(name: string): void {
@@ -98,11 +99,20 @@ function createScoreEventStore(database: IDBDatabase): void {
   store.createIndex('by-round-id', 'roundId')
 }
 
+function createMetaStore(database: IDBDatabase): void {
+  if (database.objectStoreNames.contains(STORE_NAMES.meta)) {
+    return
+  }
+
+  database.createObjectStore(STORE_NAMES.meta, { keyPath: 'id' })
+}
+
 function createStores(database: IDBDatabase): void {
   createQuestionStore(database)
   createRoundStore(database)
   createRoundQuestionStore(database)
   createScoreEventStore(database)
+  createMetaStore(database)
 }
 
 export function openDatabase(): Promise<IDBDatabase> {

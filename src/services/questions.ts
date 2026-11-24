@@ -4,8 +4,23 @@ import {
   STORE_NAMES,
   transactionToPromise,
 } from '../db/database'
+import { hashQuestionFile, validateQuestionFile } from './question-file'
 import { getActiveRound } from './rounds'
-import type { Question, QuestionFile, RoundQuestion } from '../types/models'
+import type {
+  Question,
+  QuestionFile,
+  QuestionSource,
+  QuestionSourceKind,
+  RoundQuestion,
+} from '../types/models'
+
+const QUESTION_SOURCE_ID = 'question-source'
+
+export type BundledSyncResult =
+  | { status: 'updated'; count: number }
+  | { status: 'unchanged' }
+  | { status: 'deferred' }
+  | { status: 'invalid'; errors: string[] }
 
 export interface CategoryAvailability {
   category: string
@@ -42,15 +57,28 @@ export async function getActiveQuestionCount(): Promise<number> {
   return questions.filter((question) => question.active).length
 }
 
-export async function replaceQuestions(data: QuestionFile): Promise<void> {
-  const activeRound = await getActiveRound()
-
-  if (activeRound) {
-    throw new Error('Encerre a rodada atual antes de atualizar as perguntas.')
-  }
-
+export async function getQuestionSource(): Promise<QuestionSource | null> {
   const database = await openDatabase()
-  const transaction = database.transaction(STORE_NAMES.questions, 'readwrite')
+  const transaction = database.transaction(STORE_NAMES.meta, 'readonly')
+  const source = await requestToPromise(
+    transaction
+      .objectStore(STORE_NAMES.meta)
+      .get(QUESTION_SOURCE_ID) as IDBRequest<QuestionSource | undefined>,
+  )
+
+  return source ?? null
+}
+
+async function writeQuestions(
+  data: QuestionFile,
+  kind: QuestionSourceKind,
+  bundledHash: string | null,
+): Promise<void> {
+  const database = await openDatabase()
+  const transaction = database.transaction(
+    [STORE_NAMES.questions, STORE_NAMES.meta],
+    'readwrite',
+  )
   const questionStore = transaction.objectStore(STORE_NAMES.questions)
   questionStore.clear()
 
@@ -58,7 +86,63 @@ export async function replaceQuestions(data: QuestionFile): Promise<void> {
     questionStore.put(question)
   })
 
+  const source: QuestionSource = {
+    id: QUESTION_SOURCE_ID,
+    kind,
+    bundledHash,
+    updatedAt: new Date().toISOString(),
+  }
+  transaction.objectStore(STORE_NAMES.meta).put(source)
+
   await transactionToPromise(transaction)
+}
+
+/** Replaces the questions with a file imported manually on this device. */
+export async function replaceQuestions(data: QuestionFile): Promise<void> {
+  const activeRound = await getActiveRound()
+
+  if (activeRound) {
+    throw new Error('Encerre a rodada atual antes de atualizar as perguntas.')
+  }
+
+  const previousSource = await getQuestionSource()
+
+  // Keep the bundled hash so a manual import survives until the app ships
+  // a different question file.
+  await writeQuestions(data, 'manual', previousSource?.bundledHash ?? null)
+}
+
+/**
+ * Loads the questions shipped with the app when they differ from the last
+ * bundled questions applied on this device. Never runs during a round.
+ */
+export async function syncBundledQuestions(
+  bundled: unknown,
+): Promise<BundledSyncResult> {
+  const validation = validateQuestionFile(bundled)
+
+  if (!validation.valid) {
+    return { status: 'invalid', errors: validation.errors }
+  }
+
+  const bundledHash = hashQuestionFile(validation.data)
+  const currentSource = await getQuestionSource()
+
+  if (currentSource?.bundledHash === bundledHash) {
+    return { status: 'unchanged' }
+  }
+
+  if (await getActiveRound()) {
+    return { status: 'deferred' }
+  }
+
+  await writeQuestions(validation.data, 'bundled', bundledHash)
+
+  return {
+    status: 'updated',
+    count: validation.data.questions.filter((question) => question.active)
+      .length,
+  }
 }
 
 export async function getCategoriesForRound(

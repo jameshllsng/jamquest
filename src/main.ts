@@ -1,13 +1,16 @@
 import './style.css'
 import { configureDatabase, openDatabase } from './db/database'
 import { distributionConfig } from './distributions/faceres/config'
+import bundledQuestions from './distributions/faceres/questions.json'
 import { readQuestionFile } from './services/question-file'
 import {
   getActiveQuestionCount,
   getCategoriesForRound,
+  getQuestionSource,
   getRoundQuestions,
   replaceQuestions,
   selectQuestionForRound,
+  syncBundledQuestions,
 } from './services/questions'
 import {
   addPoint,
@@ -303,14 +306,55 @@ async function renderRoundHistory(roundId: string): Promise<void> {
     })
 }
 
+async function applyBundledQuestions(): Promise<string | null> {
+  try {
+    const result = await syncBundledQuestions(bundledQuestions as unknown)
+
+    if (result.status === 'updated') {
+      return `Perguntas atualizadas com a versão ${distributionConfig.version} do app.`
+    }
+
+    if (result.status === 'invalid') {
+      console.error('Bundled question file is invalid.', result.errors)
+      return 'As perguntas desta versão do app são inválidas. As perguntas atuais foram mantidas.'
+    }
+  } catch (error: unknown) {
+    console.error('Unable to load the bundled questions.', error)
+  }
+
+  return null
+}
+
+function describeQuestionSource(
+  source: Awaited<ReturnType<typeof getQuestionSource>>,
+): string {
+  if (!source) {
+    return ''
+  }
+
+  if (source.kind === 'manual') {
+    const importedAt = new Date(source.updatedAt).toLocaleDateString('pt-BR')
+    return `Importadas de arquivo em ${importedAt}`
+  }
+
+  return `Incluídas na versão ${distributionConfig.version} do app`
+}
+
 async function renderRoundStart(): Promise<void> {
-  const [defaultRoundName, activeQuestionCount, finishedRounds] =
-    await Promise.all([
-      getSuggestedRoundName(),
-      getActiveQuestionCount(),
-      getFinishedRounds(),
-    ])
+  const syncNotice = await applyBundledQuestions()
+  const [
+    defaultRoundName,
+    activeQuestionCount,
+    finishedRounds,
+    questionSource,
+  ] = await Promise.all([
+    getSuggestedRoundName(),
+    getActiveQuestionCount(),
+    getFinishedRounds(),
+    getQuestionSource(),
+  ])
   const hasQuestions = activeQuestionCount > 0
+  const sourceDescription = describeQuestionSource(questionSource)
 
   appRoot.innerHTML = `
     <main class="round-start">
@@ -327,8 +371,10 @@ async function renderRoundStart(): Promise<void> {
             </div>
           </div>
           <section class="question-status" aria-labelledby="question-status-title">
-            <button id="import-questions" class="secondary-button" type="button">Atualizar perguntas</button>
             <span id="question-status-title" class="question-status__summary"><strong>${activeQuestionCount}</strong> perguntas disponíveis</span>
+            ${sourceDescription ? `<span class="question-status__source">${escapeHtml(sourceDescription)}</span>` : ''}
+            ${syncNotice ? `<p class="question-status__notice" role="status">${escapeHtml(syncNotice)}</p>` : ''}
+            <button id="import-questions" class="secondary-button" type="button">Importar arquivo de perguntas</button>
             <input id="questions-file" type="file" accept="application/json,.json" hidden />
           </section>
           <p id="question-file-error" class="form-error" role="alert"></p>
@@ -570,17 +616,20 @@ function renderChallenge(
   `
 
   const resetButton = document.querySelector<HTMLButtonElement>('#reset-quiz')
-  const backButton = document.querySelector<HTMLButtonElement>('#back-to-themes')
+  const backButton =
+    document.querySelector<HTMLButtonElement>('#back-to-themes')
 
-  document.querySelectorAll<HTMLButtonElement>('.point-button').forEach((button) => {
-    button.addEventListener('click', () => {
-      const team = button.dataset.team
+  document
+    .querySelectorAll<HTMLButtonElement>('.point-button')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const team = button.dataset.team
 
-      if (team === 'A' || team === 'B') {
-        renderChallengeScoreConfirmation(round, team)
-      }
+        if (team === 'A' || team === 'B') {
+          renderChallengeScoreConfirmation(round, team)
+        }
+      })
     })
-  })
 
   backButton?.addEventListener('click', () => {
     void renderThemeSelection(round)

@@ -187,6 +187,24 @@ h1 {
   text-align: center;
 }
 
+.question-status__source {
+  display: block;
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.question-status__notice {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  background: var(--faceres-red-soft);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .question-status__summary strong {
   color: var(--faceres-red-dark);
   font-size: 1rem;

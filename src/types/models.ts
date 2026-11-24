@@ -4,6 +4,16 @@ export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export type Team = 'A' | 'B'
 
+export type QuestionSourceKind = 'bundled' | 'manual'
+
+export interface QuestionSource {
+  id: 'question-source'
+  kind: QuestionSourceKind
+  /** Hash of the last bundled question file applied on this device. */
+  bundledHash: string | null
+  updatedAt: string
+}
+
 export interface Question {
   id: string
   category: string
