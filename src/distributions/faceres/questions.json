@@ -3200,6 +3200,966 @@
       "answer": "Mulher-Maravilha",
       "difficulty": "Difícil",
       "active": true
+    },
+    {
+      "id": "historia-001",
+      "category": "História",
+      "question": "Em que ano foi proclamada a Independência do Brasil?",
+      "answer": "1822",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-002",
+      "category": "História",
+      "question": "Quem assinou a lei que aboliu a escravidão no Brasil em 1888?",
+      "answer": "Princesa Isabel",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-003",
+      "category": "História",
+      "question": "Em que ano foi proclamada a República no Brasil?",
+      "answer": "1889",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-004",
+      "category": "História",
+      "question": "Quem proclamou a República no Brasil?",
+      "answer": "Marechal Deodoro da Fonseca",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-005",
+      "category": "História",
+      "question": "Qual navegador chegou à América em 1492 a serviço da Espanha?",
+      "answer": "Cristóvão Colombo",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-006",
+      "category": "História",
+      "question": "Qual participante da Inconfidência Mineira é homenageado com um feriado nacional em 21 de abril?",
+      "answer": "Tiradentes",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-007",
+      "category": "História",
+      "question": "Qual guerra mundial terminou em 1945?",
+      "answer": "Segunda Guerra Mundial",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-008",
+      "category": "História",
+      "question": "Em que ano o ser humano pisou na Lua pela primeira vez?",
+      "answer": "1969",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-009",
+      "category": "História",
+      "question": "Qual cidade era a capital do Brasil antes de Brasília?",
+      "answer": "Rio de Janeiro",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-010",
+      "category": "História",
+      "question": "Qual presidente brasileiro foi responsável pela construção de Brasília?",
+      "answer": "Juscelino Kubitschek",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-011",
+      "category": "História",
+      "question": "Como ficou conhecida a lei de 1888 que aboliu a escravidão no Brasil?",
+      "answer": "Lei Áurea",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-012",
+      "category": "História",
+      "question": "Qual cidade-estado da Grécia Antiga ficou conhecida por sua rigorosa formação militar?",
+      "answer": "Esparta",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-013",
+      "category": "História",
+      "question": "Qual líder indiano ficou conhecido pela resistência pacífica contra o domínio britânico?",
+      "answer": "Mahatma Gandhi",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-014",
+      "category": "História",
+      "question": "Qual povo nórdico ficou conhecido por suas navegações e ataques pela Europa medieval?",
+      "answer": "Vikings",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "historia-015",
+      "category": "História",
+      "question": "Qual tratado de 1494 dividiu as terras descobertas entre Portugal e Espanha?",
+      "answer": "Tratado de Tordesilhas",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-016",
+      "category": "História",
+      "question": "Qual sistema de divisão territorial foi implantado por Portugal no Brasil a partir de 1534?",
+      "answer": "Capitanias hereditárias",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-017",
+      "category": "História",
+      "question": "Quem foi o primeiro governador-geral do Brasil?",
+      "answer": "Tomé de Sousa",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-018",
+      "category": "História",
+      "question": "Como ficou conhecido o período de 1930 a 1945, em que Getúlio Vargas governou o Brasil?",
+      "answer": "Era Vargas",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-019",
+      "category": "História",
+      "question": "Qual regime governou o Brasil entre 1964 e 1985?",
+      "answer": "Ditadura militar",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-020",
+      "category": "História",
+      "question": "Qual movimento de 1983 e 1984 defendeu eleições diretas para presidente no Brasil?",
+      "answer": "Diretas Já",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-021",
+      "category": "História",
+      "question": "Qual guerra, entre 1864 e 1870, opôs Brasil, Argentina e Uruguai a um país vizinho?",
+      "answer": "Guerra do Paraguai",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-022",
+      "category": "História",
+      "question": "Qual acontecimento de 14 de julho de 1789 marcou o início da Revolução Francesa?",
+      "answer": "Queda da Bastilha",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-023",
+      "category": "História",
+      "question": "O assassinato de qual arquiduque austríaco, em 1914, foi o estopim da Primeira Guerra Mundial?",
+      "answer": "Francisco Ferdinando",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-024",
+      "category": "História",
+      "question": "Qual crise econômica mundial começou com a quebra da Bolsa de Nova York em 1929?",
+      "answer": "Grande Depressão",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-025",
+      "category": "História",
+      "question": "Quem foi o primeiro imperador de Roma?",
+      "answer": "Augusto",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-026",
+      "category": "História",
+      "question": "Qual revolução, iniciada na Inglaterra no século XVIII, transformou a produção com o uso de máquinas?",
+      "answer": "Revolução Industrial",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-027",
+      "category": "História",
+      "question": "Qual país lançou bombas atômicas sobre Hiroshima e Nagasaki em 1945?",
+      "answer": "Estados Unidos",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-028",
+      "category": "História",
+      "question": "Qual cidade era a capital do Império Bizantino?",
+      "answer": "Constantinopla",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "historia-029",
+      "category": "História",
+      "question": "Qual revolta, liderada por Bento Gonçalves, ocorreu no Rio Grande do Sul entre 1835 e 1845?",
+      "answer": "Revolução Farroupilha",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-030",
+      "category": "História",
+      "question": "Qual conflito no sertão da Bahia, encerrado em 1897, envolveu a comunidade liderada por Antônio Conselheiro?",
+      "answer": "Guerra de Canudos",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-031",
+      "category": "História",
+      "question": "Qual foi o maior quilombo do Brasil colonial, que teve Zumbi como líder?",
+      "answer": "Quilombo dos Palmares",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-032",
+      "category": "História",
+      "question": "Qual revolta de 1904, no Rio de Janeiro, foi motivada pela vacinação obrigatória contra a varíola?",
+      "answer": "Revolta da Vacina",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-033",
+      "category": "História",
+      "question": "Como ficou conhecida a alternância entre São Paulo e Minas Gerais na presidência durante a República Velha?",
+      "answer": "Política do café com leite",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-034",
+      "category": "História",
+      "question": "Qual ato institucional de 1968 endureceu a ditadura militar brasileira?",
+      "answer": "AI-5",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-035",
+      "category": "História",
+      "question": "Qual plano econômico de 1994 criou a moeda real?",
+      "answer": "Plano Real",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-036",
+      "category": "História",
+      "question": "Qual conferência de 1884 e 1885 estabeleceu regras para a partilha da África entre potências europeias?",
+      "answer": "Conferência de Berlim",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-037",
+      "category": "História",
+      "question": "Qual plano dos Estados Unidos financiou a reconstrução da Europa após a Segunda Guerra Mundial?",
+      "answer": "Plano Marshall",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-038",
+      "category": "História",
+      "question": "Como ficou conhecido o episódio de 1840 que antecipou a maioridade de Dom Pedro II?",
+      "answer": "Golpe da Maioridade",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-039",
+      "category": "História",
+      "question": "Qual tratado de 1919 encerrou oficialmente a Primeira Guerra Mundial entre os Aliados e a Alemanha?",
+      "answer": "Tratado de Versalhes",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "historia-040",
+      "category": "História",
+      "question": "Qual povo da Mesopotâmia teve o Código de Hamurábi como conjunto de leis?",
+      "answer": "Babilônios",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-001",
+      "category": "Geografia",
+      "question": "Qual é a capital do Brasil?",
+      "answer": "Brasília",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-002",
+      "category": "Geografia",
+      "question": "Quantos estados o Brasil possui, além do Distrito Federal?",
+      "answer": "26",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-003",
+      "category": "Geografia",
+      "question": "Qual é o maior estado brasileiro em área?",
+      "answer": "Amazonas",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-004",
+      "category": "Geografia",
+      "question": "Qual é a capital da Itália?",
+      "answer": "Roma",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-005",
+      "category": "Geografia",
+      "question": "Qual é o maior continente do mundo em área?",
+      "answer": "Ásia",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-006",
+      "category": "Geografia",
+      "question": "Qual rio brasileiro é o maior do mundo em volume de água?",
+      "answer": "Rio Amazonas",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-007",
+      "category": "Geografia",
+      "question": "Qual é a capital da França?",
+      "answer": "Paris",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-008",
+      "category": "Geografia",
+      "question": "Qual país vizinho do Brasil tem Montevidéu como capital?",
+      "answer": "Uruguai",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-009",
+      "category": "Geografia",
+      "question": "Qual é a capital de Portugal?",
+      "answer": "Lisboa",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-010",
+      "category": "Geografia",
+      "question": "Em qual região do Brasil fica a maior parte do Pantanal?",
+      "answer": "Centro-Oeste",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-011",
+      "category": "Geografia",
+      "question": "Qual oceano banha todo o litoral brasileiro?",
+      "answer": "Oceano Atlântico",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-012",
+      "category": "Geografia",
+      "question": "Qual é a capital do Chile?",
+      "answer": "Santiago",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-013",
+      "category": "Geografia",
+      "question": "Qual instrumento usa uma agulha magnetizada para indicar a direção norte?",
+      "answer": "Bússola",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-014",
+      "category": "Geografia",
+      "question": "Qual é a capital da Alemanha?",
+      "answer": "Berlim",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "geografia-015",
+      "category": "Geografia",
+      "question": "Qual é a capital do estado de Mato Grosso do Sul?",
+      "answer": "Campo Grande",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-016",
+      "category": "Geografia",
+      "question": "Em quantas grandes regiões o IBGE divide o Brasil?",
+      "answer": "Cinco",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-017",
+      "category": "Geografia",
+      "question": "Qual bioma brasileiro é típico do semiárido nordestino?",
+      "answer": "Caatinga",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-018",
+      "category": "Geografia",
+      "question": "Qual bioma do Centro-Oeste brasileiro é conhecido como a savana brasileira?",
+      "answer": "Cerrado",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-019",
+      "category": "Geografia",
+      "question": "Qual linha imaginária atravessa o estado de São Paulo, passando perto da capital paulista?",
+      "answer": "Trópico de Capricórnio",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-020",
+      "category": "Geografia",
+      "question": "Em quais dois países fica o lago Titicaca?",
+      "answer": "Peru e Bolívia",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-021",
+      "category": "Geografia",
+      "question": "Qual usina hidrelétrica é compartilhada pelo Brasil e pelo Paraguai?",
+      "answer": "Itaipu",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-022",
+      "category": "Geografia",
+      "question": "Qual é a capital do Egito?",
+      "answer": "Cairo",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-023",
+      "category": "Geografia",
+      "question": "Como se chama a foz de um rio que se divide em vários canais antes de chegar ao mar?",
+      "answer": "Delta",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-024",
+      "category": "Geografia",
+      "question": "Qual movimento da Terra é responsável pela sucessão dos dias e das noites?",
+      "answer": "Rotação",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-025",
+      "category": "Geografia",
+      "question": "Qual movimento da Terra ao redor do Sol, combinado à inclinação do eixo, origina as estações do ano?",
+      "answer": "Translação",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-026",
+      "category": "Geografia",
+      "question": "Qual é o segundo maior país da América do Sul em área?",
+      "answer": "Argentina",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-027",
+      "category": "Geografia",
+      "question": "Qual é a capital da Espanha?",
+      "answer": "Madri",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-028",
+      "category": "Geografia",
+      "question": "Qual país é o mais populoso do mundo desde 2023, segundo a ONU?",
+      "answer": "Índia",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "geografia-029",
+      "category": "Geografia",
+      "question": "Qual é a capital da Turquia?",
+      "answer": "Ancara",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-030",
+      "category": "Geografia",
+      "question": "Qual é o ponto mais alto do Brasil?",
+      "answer": "Pico da Neblina",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-031",
+      "category": "Geografia",
+      "question": "Qual aquífero se estende pelo subsolo de Brasil, Argentina, Paraguai e Uruguai?",
+      "answer": "Aquífero Guarani",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-032",
+      "category": "Geografia",
+      "question": "Qual é o maior país da África em área?",
+      "answer": "Argélia",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-033",
+      "category": "Geografia",
+      "question": "Qual fenômeno climático é caracterizado pelo aquecimento anormal das águas do Pacífico equatorial?",
+      "answer": "El Niño",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-034",
+      "category": "Geografia",
+      "question": "Qual monte, em Roraima, é o ponto extremo norte do Brasil?",
+      "answer": "Monte Caburaí",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-035",
+      "category": "Geografia",
+      "question": "Como se chama o meridiano de longitude 0°, usado como referência para os fusos horários?",
+      "answer": "Meridiano de Greenwich",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-036",
+      "category": "Geografia",
+      "question": "Qual é a capital da Nova Zelândia?",
+      "answer": "Wellington",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-037",
+      "category": "Geografia",
+      "question": "Qual rio forma grande parte da fronteira entre os Estados Unidos e o México?",
+      "answer": "Rio Grande",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-038",
+      "category": "Geografia",
+      "question": "Qual escala de mapa mostra mais detalhes: 1:10.000 ou 1:1.000.000?",
+      "answer": "1:10.000",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-039",
+      "category": "Geografia",
+      "question": "Qual é a capital do Marrocos?",
+      "answer": "Rabat",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "geografia-040",
+      "category": "Geografia",
+      "question": "Qual cidade é a capital da Índia?",
+      "answer": "Nova Délhi",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-001",
+      "category": "Língua Portuguesa",
+      "question": "Qual classe gramatical atribui características ao substantivo, como 'bonito' e 'alto'?",
+      "answer": "Adjetivo",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-002",
+      "category": "Língua Portuguesa",
+      "question": "Qual sinal de pontuação é usado no fim de uma pergunta direta?",
+      "answer": "Ponto de interrogação",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-003",
+      "category": "Língua Portuguesa",
+      "question": "Como se chama a palavra cuja sílaba tônica é a última, como café?",
+      "answer": "Oxítona",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-004",
+      "category": "Língua Portuguesa",
+      "question": "Como se chama a palavra cuja sílaba tônica é a penúltima, como mesa?",
+      "answer": "Paroxítona",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-005",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu o poema 'No meio do caminho'?",
+      "answer": "Carlos Drummond de Andrade",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-006",
+      "category": "Língua Portuguesa",
+      "question": "Qual é o plural de 'cidadão'?",
+      "answer": "Cidadãos",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-007",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem aproxima dois elementos usando um conectivo como 'como', em 'forte como um touro'?",
+      "answer": "Comparação",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-008",
+      "category": "Língua Portuguesa",
+      "question": "Como se chamam palavras com a mesma pronúncia e significados diferentes, como 'cela' e 'sela'?",
+      "answer": "Homófonas",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-009",
+      "category": "Língua Portuguesa",
+      "question": "Qual autor criou o Sítio do Picapau Amarelo?",
+      "answer": "Monteiro Lobato",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-010",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem atribui características humanas a seres inanimados ou animais?",
+      "answer": "Personificação",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-011",
+      "category": "Língua Portuguesa",
+      "question": "Quantas sílabas tem a palavra 'paralelepípedo'?",
+      "answer": "Sete",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-012",
+      "category": "Língua Portuguesa",
+      "question": "Qual é o feminino de 'ator'?",
+      "answer": "Atriz",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-013",
+      "category": "Língua Portuguesa",
+      "question": "Qual classe gramatical liga palavras ou orações, como 'e', 'mas' e 'porque'?",
+      "answer": "Conjunção",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-014",
+      "category": "Língua Portuguesa",
+      "question": "Qual classe gramatical indica circunstâncias como tempo, lugar e intensidade, como 'ontem' e 'muito'?",
+      "answer": "Advérbio",
+      "difficulty": "Fácil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-015",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Vidas Secas?",
+      "answer": "Graciliano Ramos",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-016",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Grande Sertão: Veredas?",
+      "answer": "Guimarães Rosa",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-017",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Iracema?",
+      "answer": "José de Alencar",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-018",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Memórias Póstumas de Brás Cubas?",
+      "answer": "Machado de Assis",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-019",
+      "category": "Língua Portuguesa",
+      "question": "Qual evento realizado em São Paulo em 1922 marcou o início do Modernismo brasileiro?",
+      "answer": "Semana de Arte Moderna",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-020",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Macunaíma?",
+      "answer": "Mário de Andrade",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-021",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem repete sons consonantais, como em 'o rato roeu a roupa do rei de Roma'?",
+      "answer": "Aliteração",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-022",
+      "category": "Língua Portuguesa",
+      "question": "Qual tempo verbal indica uma ação concluída no passado, como em 'eu cantei'?",
+      "answer": "Pretérito perfeito",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-023",
+      "category": "Língua Portuguesa",
+      "question": "Que tipo de sujeito aparece na frase 'Choveu muito ontem'?",
+      "answer": "Sujeito inexistente",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-024",
+      "category": "Língua Portuguesa",
+      "question": "Qual termo completa o sentido de um verbo transitivo sem preposição obrigatória?",
+      "answer": "Objeto direto",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-025",
+      "category": "Língua Portuguesa",
+      "question": "Qual termo completa o sentido de um verbo transitivo com preposição obrigatória?",
+      "answer": "Objeto indireto",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-026",
+      "category": "Língua Portuguesa",
+      "question": "Como se chama a fusão da preposição 'a' com o artigo 'a', marcada pelo acento grave?",
+      "answer": "Crase",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-027",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem suaviza uma ideia desagradável, como 'ele partiu desta para melhor'?",
+      "answer": "Eufemismo",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-028",
+      "category": "Língua Portuguesa",
+      "question": "Qual modo verbal expressa ordem, pedido ou conselho?",
+      "answer": "Imperativo",
+      "difficulty": "Média",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-029",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu o romance O Quinze?",
+      "answer": "Rachel de Queiroz",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-030",
+      "category": "Língua Portuguesa",
+      "question": "Qual movimento literário brasileiro teve Cruz e Sousa como principal representante?",
+      "answer": "Simbolismo",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-031",
+      "category": "Língua Portuguesa",
+      "question": "Qual poeta romântico ficou conhecido como 'Poeta dos Escravos'?",
+      "answer": "Castro Alves",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-032",
+      "category": "Língua Portuguesa",
+      "question": "Quem escreveu Auto da Compadecida?",
+      "answer": "Ariano Suassuna",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-033",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem omite um termo facilmente subentendido, como em 'Na sala, apenas dois alunos'?",
+      "answer": "Elipse",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-034",
+      "category": "Língua Portuguesa",
+      "question": "Qual figura de linguagem repete a mesma palavra no início de versos ou frases seguidas?",
+      "answer": "Anáfora",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-035",
+      "category": "Língua Portuguesa",
+      "question": "Qual documento de 1500 é considerado o primeiro texto escrito sobre o Brasil?",
+      "answer": "Carta de Pero Vaz de Caminha",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-036",
+      "category": "Língua Portuguesa",
+      "question": "Qual escola literária teve Gregório de Matos como principal poeta no Brasil?",
+      "answer": "Barroco",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-037",
+      "category": "Língua Portuguesa",
+      "question": "Qual escola literária tem Tomás Antônio Gonzaga, autor de Marília de Dirceu, entre seus representantes?",
+      "answer": "Arcadismo",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-038",
+      "category": "Língua Portuguesa",
+      "question": "Qual é a função sintática de 'cansado' na frase 'O aluno chegou cansado'?",
+      "answer": "Predicativo do sujeito",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-039",
+      "category": "Língua Portuguesa",
+      "question": "Qual escritor português escreveu O Primo Basílio?",
+      "answer": "Eça de Queirós",
+      "difficulty": "Difícil",
+      "active": true
+    },
+    {
+      "id": "lingua-portuguesa-040",
+      "category": "Língua Portuguesa",
+      "question": "Qual acordo unificou a ortografia dos países de língua portuguesa e passou a valer no Brasil em 2009?",
+      "answer": "Acordo Ortográfico de 1990",
+      "difficulty": "Difícil",
+      "active": true
     }
   ]
 }
