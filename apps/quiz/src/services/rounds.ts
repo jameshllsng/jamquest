@@ -4,7 +4,7 @@ import {
   STORE_NAMES,
   transactionToPromise,
 } from '../db/database'
-import type { Round, ScoreEvent, Team } from '../types/models'
+import type { Round, ScoreEvent, Team } from '@jamquest/core'
 
 function createId(): string {
   if ('randomUUID' in crypto) {

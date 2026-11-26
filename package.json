@@ -1,14 +1,12 @@
 {
-  "name": "faceresquiz",
+  "name": "jamquest",
   "private": true,
-  "version": "1.0.3",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "dev": "pnpm --filter @jamquest/quiz dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -20,8 +18,6 @@
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.6",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.70.0",
-    "vite": "^8.3.0",
-    "vite-plugin-pwa": "^1.3.0"
+    "typescript-eslint": "^8.70.0"
   }
 }

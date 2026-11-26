@@ -1,0 +1,21 @@
+# FACERES Quiz (apps/quiz) deploy settings. These override the Netlify UI.
+[build]
+  command = "pnpm --filter @jamquest/quiz build"
+  publish = "apps/quiz/dist"
+
+# Always revalidate the service worker and the app shell so new versions
+# reach installed PWAs without clearing the cache.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"

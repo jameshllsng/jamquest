@@ -4,7 +4,7 @@ import {
   STORE_NAMES,
   transactionToPromise,
 } from '../db/database'
-import { hashQuestionFile, validateQuestionFile } from './question-file'
+import { hashQuestionFile, validateQuestionFile } from '@jamquest/core'
 import { getActiveRound } from './rounds'
 import type {
   Question,
@@ -12,7 +12,7 @@ import type {
   QuestionSource,
   QuestionSourceKind,
   RoundQuestion,
-} from '../types/models'
+} from '@jamquest/core'
 
 const QUESTION_SOURCE_ID = 'question-source'
 

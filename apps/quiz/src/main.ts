@@ -2,7 +2,7 @@ import './style.css'
 import { configureDatabase, openDatabase } from './db/database'
 import { distributionConfig } from './distributions/faceres/config'
 import bundledQuestions from './distributions/faceres/questions.json'
-import { readQuestionFile } from './services/question-file'
+import { readQuestionFile } from '@jamquest/core'
 import {
   getActiveQuestionCount,
   getCategoriesForRound,
@@ -29,7 +29,7 @@ import type {
   RoundQuestion,
   ScoreEvent,
   Team,
-} from './types/models'
+} from '@jamquest/core'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 

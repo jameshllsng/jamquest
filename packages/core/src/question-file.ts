@@ -3,7 +3,7 @@ import {
   type Difficulty,
   type Question,
   type QuestionFile,
-} from '../types/models'
+} from './models'
 
 type JsonObject = Record<string, unknown>
 

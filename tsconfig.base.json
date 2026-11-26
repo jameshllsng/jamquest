@@ -4,7 +4,6 @@
     "module": "esnext",
     "lib": ["ES2023", "DOM"],
     "strict": true,
-    "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
@@ -20,6 +19,5 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
-  },
-  "include": ["src"]
+  }
 }

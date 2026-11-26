@@ -1,4 +1,4 @@
-import type { DistributionConfig } from '../../core/distribution.ts'
+import type { DistributionConfig } from '@jamquest/core'
 
 export const distributionConfig: DistributionConfig = {
   id: 'faceres',
