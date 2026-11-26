@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run build"
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run build",
+    "db:seed": "node scripts/build-seed.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
