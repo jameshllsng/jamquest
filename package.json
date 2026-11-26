@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "pnpm --filter @jamquest/quiz dev",
+    "dev:panel": "pnpm --filter @jamquest/panel dev",
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
     "lint": "eslint .",
