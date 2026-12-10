@@ -7,13 +7,11 @@ import {
   isNativeApp,
   startNativeUpdates,
 } from './native/updater'
-import { readQuestionFile } from '@jamquest/core'
 import {
   getActiveQuestionCount,
   getCategoriesForRound,
   getQuestionSource,
   getRoundQuestions,
-  replaceQuestions,
   selectQuestionForRound,
   syncBundledQuestions,
 } from './services/questions'
@@ -385,13 +383,10 @@ async function renderRoundStart(): Promise<void> {
             <span id="question-status-title" class="question-status__summary"><strong>${activeQuestionCount}</strong> perguntas disponíveis</span>
             ${sourceDescription ? `<span class="question-status__source">${escapeHtml(sourceDescription)}</span>` : ''}
             ${syncNotice ? `<p class="question-status__notice" role="status">${escapeHtml(syncNotice)}</p>` : ''}
-            <button id="import-questions" class="secondary-button" type="button">Importar arquivo de perguntas</button>
-            <input id="questions-file" type="file" accept="application/json,.json" hidden />
           </section>
-          <p id="question-file-error" class="form-error" role="alert"></p>
           <p id="round-error" class="form-error" role="alert"></p>
           <button class="primary-button" type="submit" ${hasQuestions ? '' : 'disabled'}>Começar desafio</button>
-          ${hasQuestions ? '' : '<p class="round-form__help">Importe perguntas para começar o desafio.</p>'}
+          ${hasQuestions ? '' : '<p class="round-form__help">Nenhuma pergunta ativa. Atualize o app com internet para receber as perguntas.</p>'}
           ${finishedRounds.length > 0 ? '<button id="view-history" class="secondary-button history-button" type="button">Ver histórico</button>' : ''}
           ${finishedRounds.length > 0 ? '<button id="reset-quiz" class="secondary-button reset-button" type="button">Resetar quiz</button>' : ''}
           <button id="view-about" class="secondary-button history-button" type="button">Sobre</button>
@@ -402,60 +397,13 @@ async function renderRoundStart(): Promise<void> {
 
   const form = document.querySelector<HTMLFormElement>('#round-form')
   const error = document.querySelector<HTMLParagraphElement>('#round-error')
-  const importError = document.querySelector<HTMLParagraphElement>(
-    '#question-file-error',
-  )
   const submitButton = document.querySelector<HTMLButtonElement>(
     '#round-form button[type="submit"]',
   )
-  const importButton =
-    document.querySelector<HTMLButtonElement>('#import-questions')
-  const fileInput = document.querySelector<HTMLInputElement>('#questions-file')
   const historyButton =
     document.querySelector<HTMLButtonElement>('#view-history')
   const resetButton = document.querySelector<HTMLButtonElement>('#reset-quiz')
   const aboutButton = document.querySelector<HTMLButtonElement>('#view-about')
-
-  importButton?.addEventListener('click', () => {
-    fileInput?.click()
-  })
-
-  fileInput?.addEventListener('change', () => {
-    const [file] = Array.from(fileInput.files ?? [])
-
-    if (!file) {
-      return
-    }
-
-    void (async () => {
-      if (importButton) {
-        importButton.disabled = true
-      }
-
-      try {
-        const result = await readQuestionFile(file)
-
-        if (!result.valid) {
-          throw new Error(result.errors.join(' '))
-        }
-
-        await replaceQuestions(result.data)
-        await renderRoundStart()
-      } catch (exception: unknown) {
-        if (importError) {
-          importError.textContent =
-            exception instanceof Error
-              ? exception.message
-              : 'Não foi possível atualizar as perguntas.'
-        }
-      } finally {
-        if (importButton) {
-          importButton.disabled = false
-        }
-        fileInput.value = ''
-      }
-    })()
-  })
 
   historyButton?.addEventListener('click', () => {
     void renderHistory()

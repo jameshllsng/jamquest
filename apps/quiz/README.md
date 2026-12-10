@@ -7,7 +7,6 @@ Aplicação web para condução de gincanas acadêmicas da FACERES, desenvolvida
 - PWA instalável, preparada para uso offline após a primeira abertura.
 - Persistência local com IndexedDB para perguntas, rodadas, placares e histórico.
 - Banco de perguntas incluído no app: cada tablet carrega as perguntas sozinho, sem servidor.
-- Importação manual de arquivo JSON como alternativa.
 - Sorteio equilibrado que evita repetição na mesma rodada e prioriza perguntas menos utilizadas.
 - Controle de placar para duas equipes com confirmações de ações sensíveis.
 - Correção de pontuação com desfazer do último ponto e registro do evento de reversão.
@@ -23,14 +22,14 @@ As ações de pontuação exigem confirmação. O sistema destaca visualmente si
 
 ## Decisões técnicas
 
-| Necessidade              | Solução                                                        |
-| ------------------------ | -------------------------------------------------------------- |
-| Uso sem conexão          | PWA com Service Worker e cache de arquivos estáticos           |
-| Dados locais no tablet   | IndexedDB                                                      |
-| Atualização de perguntas | JSON embutido no build, aplicado por versão; importação manual |
-| Evitar repetições        | Histórico de uso por pergunta e seleção aleatória equilibrada  |
-| Correção de placar       | Eventos de pontuação e eventos de reversão                     |
-| Interface leve           | TypeScript, Vite e CSS nativo, sem framework de interface      |
+| Necessidade              | Solução                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| Uso sem conexão          | PWA com Service Worker e cache de arquivos estáticos          |
+| Dados locais no tablet   | IndexedDB                                                     |
+| Atualização de perguntas | JSON embutido no build, aplicado por versão                   |
+| Evitar repetições        | Histórico de uso por pergunta e seleção aleatória equilibrada |
+| Correção de placar       | Eventos de pontuação e eventos de reversão                    |
+| Interface leve           | TypeScript, Vite e CSS nativo, sem framework de interface     |
 
 ## Estrutura
 
@@ -52,8 +51,6 @@ public/           # arquivos públicos e ícone do PWA
 3. Rode `pnpm check` na raiz do repositório (valida o build) e publique o app.
 
 Na próxima vez que cada tablet abrir o app com internet, ele baixa a nova versão e troca as perguntas automaticamente na tela inicial. A troca nunca acontece durante uma rodada em andamento; fica para quando a rodada for encerrada. O histórico, os placares e as rodadas são mantidos.
-
-Um arquivo importado manualmente pelo botão **Importar arquivo de perguntas** continua valendo até que uma versão do app com perguntas diferentes seja publicada.
 
 ## Deploy
 
