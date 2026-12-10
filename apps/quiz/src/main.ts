@@ -8,12 +8,16 @@ import {
   startNativeUpdates,
 } from './native/updater'
 import {
+  getAccessCode,
   getActiveQuestionCount,
   getCategoriesForRound,
   getQuestionSource,
   getRoundQuestions,
+  InvalidAccessCodeError,
   selectQuestionForRound,
   syncBundledQuestions,
+  syncPublishedQuestions,
+  type PublishedSyncResult,
 } from './services/questions'
 import {
   addPoint,
@@ -183,7 +187,25 @@ function showAttentionAlert(element: HTMLElement): void {
   element.classList.add('attention-alert')
 }
 
-function renderAbout(): void {
+function describeAccessCodeResult(result: PublishedSyncResult): string {
+  switch (result.status) {
+    case 'updated':
+      return `Código salvo. ${result.count} perguntas da publicação ${result.version} baixadas.`
+    case 'deferred':
+      return 'Código salvo. As perguntas serão trocadas quando a rodada atual terminar.'
+    case 'invalid':
+      return 'Código salvo, mas a publicação recebida é inválida. As perguntas atuais foram mantidas.'
+    default:
+      return 'Código salvo. As perguntas já estão atualizadas.'
+  }
+}
+
+async function renderAbout(message = ''): Promise<void> {
+  const [accessCode, questionSource] = await Promise.all([
+    getAccessCode(),
+    getQuestionSource(),
+  ])
+
   appRoot.innerHTML = `
     <main class="round-start">
       <div class="screen-top-actions">${renderFullscreenButton()}</div>
@@ -193,9 +215,24 @@ function renderAbout(): void {
         <dl class="about-card__details">
           <div><dt>Distribuição</dt><dd>${distributionConfig.institution}</dd></div>
           <div><dt>Versão</dt><dd>${distributionConfig.version}</dd></div>
+          <div><dt>Perguntas</dt><dd>${escapeHtml(describeQuestionSource(questionSource) || 'Nenhuma')}</dd></div>
           <div><dt>Plataforma</dt><dd>${distributionConfig.platformName}</dd></div>
           <div><dt>Desenvolvido por</dt><dd>Luís Miguel Sandrin Cardoso</dd></div>
         </dl>
+        <form id="access-code-form" class="round-form access-code-form">
+          <label for="access-code">Código de acesso</label>
+          <p class="round-form__help">${
+            accessCode
+              ? accessCodeRejected
+                ? 'O código salvo deixou de valer. Digite o código novo gerado no painel.'
+                : 'Configurado. Para trocar, digite o novo código gerado no painel.'
+              : 'Digite o código gerado no painel para receber as perguntas publicadas.'
+          }</p>
+          <input id="access-code" name="access-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" required>
+          <p id="access-code-status" class="access-code-form__status" role="status">${escapeHtml(message)}</p>
+          <p id="access-code-error" class="form-error" role="alert"></p>
+          <button class="primary-button" type="submit">Salvar e baixar perguntas</button>
+        </form>
         <button id="close-about" class="secondary-button history-button" type="button">Voltar</button>
       </section>
     </main>
@@ -206,6 +243,45 @@ function renderAbout(): void {
     ?.addEventListener('click', () => {
       void renderRoundStart()
     })
+
+  const form = document.querySelector<HTMLFormElement>('#access-code-form')
+  const input = document.querySelector<HTMLInputElement>('#access-code')
+  const status = document.querySelector<HTMLParagraphElement>(
+    '#access-code-status',
+  )
+  const error =
+    document.querySelector<HTMLParagraphElement>('#access-code-error')
+  const submitButton = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  )
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const code = input?.value.trim().toUpperCase() ?? ''
+
+    if (!code || !status || !error || !submitButton) {
+      return
+    }
+
+    void (async () => {
+      submitButton.disabled = true
+      status.textContent = 'Verificando o código…'
+      error.textContent = ''
+
+      try {
+        const result = await syncPublishedQuestions(code)
+        accessCodeRejected = false
+        await renderAbout(describeAccessCodeResult(result))
+      } catch (exception: unknown) {
+        status.textContent = ''
+        error.textContent =
+          exception instanceof InvalidAccessCodeError
+            ? 'Código inválido. Confira e tente de novo.'
+            : 'Não foi possível conectar. Verifique a internet e tente de novo.'
+        submitButton.disabled = false
+      }
+    })()
+  })
 
   attachFullscreenListener()
 }
@@ -336,21 +412,78 @@ function describeQuestionSource(
     return ''
   }
 
+  const updatedAt = new Date(source.updatedAt).toLocaleDateString('pt-BR')
+
+  if (source.kind === 'published') {
+    return `Publicação ${source.publishedVersion ?? '?'} do painel, baixada em ${updatedAt}`
+  }
+
   if (source.kind === 'manual') {
-    const importedAt = new Date(source.updatedAt).toLocaleDateString('pt-BR')
-    return `Importadas de arquivo em ${importedAt}`
+    return `Importadas de arquivo em ${updatedAt}`
   }
 
   return `Incluídas na versão ${distributionConfig.version} do app`
 }
 
-async function renderRoundStart(): Promise<void> {
+// The start screen looks for new published questions at most this often.
+const PUBLISHED_CHECK_INTERVAL_MS = 5 * 60 * 1000
+let lastPublishedCheck = 0
+let accessCodeRejected = false
+
+function isOnRoundStartForm(): boolean {
+  return appRoot.querySelector('#round-form') !== null
+}
+
+/** Background check for questions published in the panel. */
+function checkPublishedQuestions(): void {
+  if (Date.now() - lastPublishedCheck < PUBLISHED_CHECK_INTERVAL_MS) {
+    return
+  }
+
+  lastPublishedCheck = Date.now()
+
+  void (async () => {
+    try {
+      const result = await syncPublishedQuestions()
+
+      if (result.status === 'invalid') {
+        console.error('Published question file is invalid.', result.errors)
+      }
+
+      if (result.status === 'updated' && isOnRoundStartForm()) {
+        await renderRoundStart(
+          `Perguntas atualizadas: publicação ${result.version} do painel.`,
+        )
+      }
+    } catch (error: unknown) {
+      if (error instanceof InvalidAccessCodeError) {
+        accessCodeRejected = true
+
+        if (isOnRoundStartForm()) {
+          await renderRoundStart()
+        }
+        return
+      }
+
+      // Usually just offline: the stored questions keep working.
+      console.warn('Unable to check for published questions.', error)
+    }
+  })()
+}
+
+async function renderRoundStart(notice?: string): Promise<void> {
   // A downloaded app update is applied here, never during a round.
   if (await applyReadyUpdate()) {
     return
   }
 
-  const syncNotice = await applyBundledQuestions()
+  const bundledNotice = await applyBundledQuestions()
+  const syncNotice =
+    notice ??
+    bundledNotice ??
+    (accessCodeRejected
+      ? 'O código de acesso deixou de valer. Informe o novo em Sobre para receber perguntas publicadas.'
+      : null)
   const [
     defaultRoundName,
     activeQuestionCount,
@@ -386,7 +519,7 @@ async function renderRoundStart(): Promise<void> {
           </section>
           <p id="round-error" class="form-error" role="alert"></p>
           <button class="primary-button" type="submit" ${hasQuestions ? '' : 'disabled'}>Começar desafio</button>
-          ${hasQuestions ? '' : '<p class="round-form__help">Nenhuma pergunta ativa. Atualize o app com internet para receber as perguntas.</p>'}
+          ${hasQuestions ? '' : '<p class="round-form__help">Nenhuma pergunta ativa. Publique perguntas no painel e confira o código de acesso em Sobre.</p>'}
           ${finishedRounds.length > 0 ? '<button id="view-history" class="secondary-button history-button" type="button">Ver histórico</button>' : ''}
           ${finishedRounds.length > 0 ? '<button id="reset-quiz" class="secondary-button reset-button" type="button">Resetar quiz</button>' : ''}
           <button id="view-about" class="secondary-button history-button" type="button">Sobre</button>
@@ -414,10 +547,11 @@ async function renderRoundStart(): Promise<void> {
   })
 
   aboutButton?.addEventListener('click', () => {
-    renderAbout()
+    void renderAbout()
   })
 
   attachFullscreenListener()
+  checkPublishedQuestions()
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -466,7 +600,7 @@ async function renderThemeSelection(round: Round): Promise<void> {
         <p id="theme-error" class="form-error" role="alert"></p>
         ${
           categories.length === 0
-            ? '<p class="empty-state">Não há perguntas disponíveis nesta rodada. Encerre a rodada, importe as perguntas e inicie uma nova.</p>'
+            ? '<p class="empty-state">Não há perguntas disponíveis nesta rodada. Encerre a rodada e inicie uma nova.</p>'
             : `
               <div class="theme-grid">
                 <button id="physical-challenge" class="theme-card theme-card--challenge" type="button">

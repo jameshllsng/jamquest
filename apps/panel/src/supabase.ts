@@ -32,6 +32,13 @@ export interface QuestionRow {
   updated_at: string
 }
 
+/** Latest row of public.question_releases, without its content. */
+export interface ReleaseInfo {
+  version: number
+  hash: string
+  published_at: string
+}
+
 export type QuestionDraft = Pick<
   QuestionRow,
   'category' | 'question' | 'answer' | 'difficulty' | 'active'

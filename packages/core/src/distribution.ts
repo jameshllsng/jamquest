@@ -14,6 +14,15 @@ export interface DistributionConfig {
     primarySoft: string
     accent: string
   }
+  /**
+   * Where the app downloads the questions published in the panel. Both
+   * values are public; the per-distribution access code is typed on the
+   * device and never shipped with the app.
+   */
+  publishedQuestions: {
+    supabaseUrl: string
+    publishableKey: string
+  }
   /** Android app (Capacitor): where it looks for live updates. */
   nativeApp: {
     updateManifestUrl: string

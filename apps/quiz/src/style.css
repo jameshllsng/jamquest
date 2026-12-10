@@ -1098,3 +1098,22 @@ h1 {
     animation-iteration-count: 3 !important;
   }
 }
+
+.access-code-form {
+  margin-top: 1.5rem;
+}
+
+.access-code-form input {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.access-code-form__status {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.access-code-form__status:empty {
+  display: none;
+}

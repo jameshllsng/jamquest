@@ -4,13 +4,19 @@ export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export type Team = 'A' | 'B'
 
-export type QuestionSourceKind = 'bundled' | 'manual'
+/**
+ * bundled: shipped inside the app. published: downloaded from the panel's
+ * latest release. manual: imported from a file by older app versions.
+ */
+export type QuestionSourceKind = 'bundled' | 'published' | 'manual'
 
 export interface QuestionSource {
   id: 'question-source'
   kind: QuestionSourceKind
   /** Hash of the last bundled question file applied on this device. */
   bundledHash: string | null
+  /** Release version, when kind is "published". */
+  publishedVersion?: number | null
   updatedAt: string
 }
 

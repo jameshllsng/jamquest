@@ -6,7 +6,7 @@ Aplicação web para condução de gincanas acadêmicas da FACERES, desenvolvida
 
 - PWA instalável, preparada para uso offline após a primeira abertura.
 - Persistência local com IndexedDB para perguntas, rodadas, placares e histórico.
-- Banco de perguntas incluído no app: cada tablet carrega as perguntas sozinho, sem servidor.
+- Perguntas publicadas pelo painel JamQuest e guardadas no tablet; o app também traz um banco inicial embutido.
 - Sorteio equilibrado que evita repetição na mesma rodada e prioriza perguntas menos utilizadas.
 - Controle de placar para duas equipes com confirmações de ações sensíveis.
 - Correção de pontuação com desfazer do último ponto e registro do evento de reversão.
@@ -26,7 +26,7 @@ As ações de pontuação exigem confirmação. O sistema destaca visualmente si
 | ------------------------ | ------------------------------------------------------------- |
 | Uso sem conexão          | PWA com Service Worker e cache de arquivos estáticos          |
 | Dados locais no tablet   | IndexedDB                                                     |
-| Atualização de perguntas | JSON embutido no build, aplicado por versão                   |
+| Atualização de perguntas | Publicação do painel (Supabase), com JSON embutido de reserva |
 | Evitar repetições        | Histórico de uso por pergunta e seleção aleatória equilibrada |
 | Correção de placar       | Eventos de pontuação e eventos de reversão                    |
 | Interface leve           | TypeScript, Vite e CSS nativo, sem framework de interface     |
@@ -46,11 +46,12 @@ public/           # arquivos públicos e ícone do PWA
 
 ## Atualizar as perguntas dos tablets
 
-1. Edite `src/distributions/faceres/questions.json`.
-2. Aumente a versão em `package.json` e em `src/distributions/faceres/config.ts`.
-3. Rode `pnpm check` na raiz do repositório (valida o build) e publique o app.
+1. Edite as perguntas no painel (`pnpm dev:panel`) e clique em **Publicar**.
+2. Na primeira vez, digite no tablet o código de acesso da distribuição em **Sobre → Código de acesso**. O código é gerado no painel e fica guardado só no aparelho; ele nunca vai no código do app.
 
-Na próxima vez que cada tablet abrir o app com internet, ele baixa a nova versão e troca as perguntas automaticamente na tela inicial. A troca nunca acontece durante uma rodada em andamento; fica para quando a rodada for encerrada. O histórico, os placares e as rodadas são mantidos.
+Sempre que a tela inicial abre com internet (no máximo a cada 5 minutos), o app confere se há uma publicação nova, baixa e troca as perguntas. A troca nunca acontece durante uma rodada em andamento. Sem internet, o tablet continua com as últimas perguntas baixadas. O histórico, os placares e as rodadas são mantidos.
+
+Enquanto o tablet não tiver código, ele usa as perguntas de `src/distributions/faceres/questions.json`, incluídas no app. Depois da primeira publicação baixada, as perguntas publicadas têm prioridade.
 
 ## Deploy
 
@@ -68,7 +69,7 @@ Depois disso, o app se atualiza sozinho:
 
 - O build do Netlify publica `/app-update/manifest.json` e um zip com o quiz (`pnpm build:update`).
 - Ao abrir com internet, o app compara a versão do manifest com a sua, baixa a nova em segundo plano e troca na tela inicial, nunca durante uma rodada. Se a nova versão falhar ao abrir, volta para a anterior.
-- As perguntas incluídas no app seguem a mesma regra de troca descrita acima.
+- As perguntas publicadas seguem a mesma regra de troca descrita acima.
 
 Um APK novo só é necessário quando a parte nativa muda (plugins, ícone, permissões, `capacitor.config.ts`). Nesse caso:
 

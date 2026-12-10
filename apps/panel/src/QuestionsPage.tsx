@@ -1,11 +1,18 @@
-import { DIFFICULTIES, type Difficulty } from '@jamquest/core'
+import {
+  DIFFICULTIES,
+  hashQuestionFile,
+  validateQuestionFile,
+  type Difficulty,
+} from '@jamquest/core'
 import { useEffect, useMemo, useState } from 'react'
+import { PublishDialog } from './PublishDialog'
 import { QuestionDialog } from './QuestionDialog'
 import {
   errorMessage,
   supabase,
   type QuestionDraft,
   type QuestionRow,
+  type ReleaseInfo,
 } from './supabase'
 
 type StatusFilter = 'all' | 'active' | 'inactive'
@@ -31,6 +38,28 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
   const [difficulty, setDifficulty] = useState<Difficulty | ''>('')
   const [status, setStatus] = useState<StatusFilter>('all')
   const [editing, setEditing] = useState<QuestionRow | 'new' | null>(null)
+  // undefined while loading; null when nothing was published yet.
+  const [release, setRelease] = useState<ReleaseInfo | null | undefined>(
+    undefined,
+  )
+  const [publishing, setPublishing] = useState(false)
+
+  useEffect(() => {
+    supabase
+      .from('question_releases')
+      .select('version, hash, published_at')
+      .eq('distribution_id', distributionId)
+      .order('version', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data, error: queryError }) => {
+        if (queryError) {
+          setError(errorMessage(queryError))
+          return
+        }
+        setRelease(data as ReleaseInfo | null)
+      })
+  }, [distributionId])
 
   useEffect(() => {
     supabase
@@ -54,6 +83,30 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
       counts.set(q.category, (counts.get(q.category) ?? 0) + 1)
     }
     return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b, 'pt-BR'))
+  }, [questions])
+
+  // What a publish would send now, in the same shape (and hash) the quiz
+  // app uses for its question files.
+  const draftRelease = useMemo(() => {
+    if (!questions) return null
+    const validation = validateQuestionFile({
+      version: 1,
+      questions: questions.map((q) => ({
+        id: q.id,
+        category: q.category,
+        question: q.question,
+        answer: q.answer,
+        difficulty: q.difficulty,
+        active: q.active,
+      })),
+    })
+    return validation.valid
+      ? {
+          valid: true as const,
+          content: validation.data,
+          hash: hashQuestionFile(validation.data),
+        }
+      : { valid: false as const, errors: validation.errors }
   }, [questions])
 
   const filtered = useMemo(() => {
@@ -128,6 +181,28 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
   }
 
   const activeCount = questions.filter((q) => q.active).length
+  const pending =
+    draftRelease?.valid === true &&
+    release !== undefined &&
+    release?.hash !== draftRelease.hash
+  const publishStatus =
+    release === undefined
+      ? 'Verificando publicação…'
+      : draftRelease && !draftRelease.valid
+        ? `Não dá para publicar: ${draftRelease.errors[0]}`
+        : [
+            release
+              ? `Publicada: versão ${release.version}, em ${new Date(
+                  release.published_at,
+                ).toLocaleString('pt-BR', {
+                  dateStyle: 'short',
+                  timeStyle: 'short',
+                })}.`
+              : 'Nada publicado ainda.',
+            pending
+              ? 'Há alterações não publicadas.'
+              : 'Os tablets já recebem tudo o que está aqui.',
+          ].join(' ')
 
   return (
     <section>
@@ -139,10 +214,23 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
             {categories.length} temas
           </p>
         </div>
-        <button className="primary" onClick={() => setEditing('new')}>
-          Nova pergunta
-        </button>
+        <div className="header-actions">
+          <button className="ghost" onClick={() => setEditing('new')}>
+            Nova pergunta
+          </button>
+          <button
+            className="primary"
+            disabled={!pending}
+            onClick={() => setPublishing(true)}
+          >
+            Publicar
+          </button>
+        </div>
       </div>
+
+      <p className={`publish-status${pending ? ' pending' : ''}`}>
+        {publishStatus}
+      </p>
 
       <div className="filters">
         <input
@@ -192,7 +280,7 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
 
       <p className="muted small">
         Mostrando {filtered.length} de {questions.length}. As mudanças ficam
-        salvas aqui, mas só chegam aos tablets quando forem publicadas.
+        salvas aqui, mas só chegam aos tablets depois de publicar.
       </p>
 
       <div className="table-wrap">
@@ -255,6 +343,20 @@ export function QuestionsPage({ distributionId }: { distributionId: string }) {
           onSave={save}
           onDelete={remove}
           onClose={() => setEditing(null)}
+        />
+      )}
+
+      {publishing && draftRelease?.valid && release !== undefined && (
+        <PublishDialog
+          distributionId={distributionId}
+          latest={release}
+          content={draftRelease.content}
+          hash={draftRelease.hash}
+          onPublished={(next) => {
+            setRelease(next)
+            setPublishing(false)
+          }}
+          onClose={() => setPublishing(false)}
         />
       )}
     </section>

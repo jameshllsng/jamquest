@@ -5,6 +5,7 @@ import {
   transactionToPromise,
 } from '../db/database'
 import { hashQuestionFile, validateQuestionFile } from '@jamquest/core'
+import { distributionConfig } from '../distributions/faceres/config'
 import { getActiveRound } from './rounds'
 import type {
   Question,
@@ -15,11 +16,19 @@ import type {
 } from '@jamquest/core'
 
 const QUESTION_SOURCE_ID = 'question-source'
+const ACCESS_CODE_ID = 'access-code'
 
 export type BundledSyncResult =
   | { status: 'updated'; count: number }
   | { status: 'unchanged' }
   | { status: 'deferred' }
+  | { status: 'invalid'; errors: string[] }
+
+export type PublishedSyncResult =
+  | { status: 'updated'; version: number; count: number }
+  | { status: 'unchanged' }
+  | { status: 'deferred' }
+  | { status: 'no-code' }
   | { status: 'invalid'; errors: string[] }
 
 export interface CategoryAvailability {
@@ -73,6 +82,7 @@ async function writeQuestions(
   data: QuestionFile,
   kind: QuestionSourceKind,
   bundledHash: string | null,
+  publishedVersion: number | null = null,
 ): Promise<void> {
   const database = await openDatabase()
   const transaction = database.transaction(
@@ -90,6 +100,7 @@ async function writeQuestions(
     id: QUESTION_SOURCE_ID,
     kind,
     bundledHash,
+    publishedVersion,
     updatedAt: new Date().toISOString(),
   }
   transaction.objectStore(STORE_NAMES.meta).put(source)
@@ -97,19 +108,135 @@ async function writeQuestions(
   await transactionToPromise(transaction)
 }
 
-/** Replaces the questions with a file imported manually on this device. */
-export async function replaceQuestions(data: QuestionFile): Promise<void> {
-  const activeRound = await getActiveRound()
+interface AccessCodeRecord {
+  id: typeof ACCESS_CODE_ID
+  code: string
+}
 
-  if (activeRound) {
-    throw new Error('Encerre a rodada atual antes de atualizar as perguntas.')
+export async function getAccessCode(): Promise<string | null> {
+  const database = await openDatabase()
+  const transaction = database.transaction(STORE_NAMES.meta, 'readonly')
+  const record = await requestToPromise(
+    transaction.objectStore(STORE_NAMES.meta).get(ACCESS_CODE_ID) as IDBRequest<
+      AccessCodeRecord | undefined
+    >,
+  )
+
+  return record?.code ?? null
+}
+
+async function saveAccessCode(code: string): Promise<void> {
+  const database = await openDatabase()
+  const transaction = database.transaction(STORE_NAMES.meta, 'readwrite')
+  const record: AccessCodeRecord = { id: ACCESS_CODE_ID, code }
+  transaction.objectStore(STORE_NAMES.meta).put(record)
+  await transactionToPromise(transaction)
+}
+
+export class InvalidAccessCodeError extends Error {
+  constructor() {
+    super('Código de acesso inválido.')
+  }
+}
+
+interface PublishedRelease {
+  version: number
+  content: unknown
+}
+
+/** Calls get_published_questions; null when nothing was published yet. */
+async function fetchPublishedRelease(
+  code: string,
+): Promise<PublishedRelease | null> {
+  const { supabaseUrl, publishableKey } = distributionConfig.publishedQuestions
+  const response = await fetch(
+    `${supabaseUrl}/rest/v1/rpc/get_published_questions`,
+    {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_distribution: distributionConfig.id,
+        p_access_code: code,
+      }),
+    },
+  )
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as {
+      code?: string
+    } | null
+
+    if (body?.code === '28000') {
+      throw new InvalidAccessCodeError()
+    }
+
+    throw new Error(`Question download failed with HTTP ${response.status}.`)
   }
 
-  const previousSource = await getQuestionSource()
+  const rows = (await response.json()) as PublishedRelease[]
 
-  // Keep the bundled hash so a manual import survives until the app ships
-  // a different question file.
-  await writeQuestions(data, 'manual', previousSource?.bundledHash ?? null)
+  return rows[0] ?? null
+}
+
+/**
+ * Downloads the latest release published in the panel and stores it on the
+ * device, so rounds keep working offline. Never replaces the questions
+ * during a round. Throws InvalidAccessCodeError for a wrong code and a
+ * network error when offline.
+ */
+export async function syncPublishedQuestions(
+  code?: string,
+): Promise<PublishedSyncResult> {
+  const accessCode = code ?? (await getAccessCode())
+
+  if (!accessCode) {
+    return { status: 'no-code' }
+  }
+
+  const release = await fetchPublishedRelease(accessCode)
+
+  if (code) {
+    // Only a code the server accepted is kept.
+    await saveAccessCode(code)
+  }
+
+  if (!release) {
+    return { status: 'unchanged' }
+  }
+
+  const validation = validateQuestionFile(release.content)
+
+  if (!validation.valid) {
+    return { status: 'invalid', errors: validation.errors }
+  }
+
+  const currentSource = await getQuestionSource()
+
+  if (
+    currentSource?.kind === 'published' &&
+    currentSource.publishedVersion === release.version
+  ) {
+    return { status: 'unchanged' }
+  }
+
+  if (await getActiveRound()) {
+    return { status: 'deferred' }
+  }
+
+  await writeQuestions(
+    validation.data,
+    'published',
+    currentSource?.bundledHash ?? null,
+    release.version,
+  )
+
+  return {
+    status: 'updated',
+    version: release.version,
+    count: validation.data.questions.filter((question) => question.active)
+      .length,
+  }
 }
 
 /**
@@ -128,7 +255,12 @@ export async function syncBundledQuestions(
   const bundledHash = hashQuestionFile(validation.data)
   const currentSource = await getQuestionSource()
 
-  if (currentSource?.bundledHash === bundledHash) {
+  // Questions published in the panel take precedence over the ones shipped
+  // with the app.
+  if (
+    currentSource?.bundledHash === bundledHash ||
+    currentSource?.kind === 'published'
+  ) {
     return { status: 'unchanged' }
   }
 

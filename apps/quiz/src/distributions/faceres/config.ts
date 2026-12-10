@@ -6,7 +6,7 @@ export const distributionConfig: DistributionConfig = {
   institution: 'FACERES',
   platformName: 'JamQuest',
   poweredBy: 'Jam',
-  version: '1.1.1',
+  version: '1.2.0',
   storage: {
     databaseName: 'faceres-quiz',
   },
@@ -15,6 +15,10 @@ export const distributionConfig: DistributionConfig = {
     primaryDark: '#861126',
     primarySoft: '#fff0f3',
     accent: '#ffc52f',
+  },
+  publishedQuestions: {
+    supabaseUrl: 'https://yyronxbpzhrhzfqpjpsh.supabase.co',
+    publishableKey: 'sb_publishable_SFawFpTjuAT_ag4Jm4WCaA_U0HogQw6',
   },
   nativeApp: {
     updateManifestUrl: 'https://jamquest.netlify.app/app-update/manifest.json',
