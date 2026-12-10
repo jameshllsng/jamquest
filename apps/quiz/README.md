@@ -58,3 +58,28 @@ Um arquivo importado manualmente pelo botão **Importar arquivo de perguntas** c
 ## Deploy
 
 O deploy no Netlify é definido em `netlify.toml`, na raiz do repositório: build de `apps/quiz`, publicação de `apps/quiz/dist` e cabeçalhos que fazem o PWA buscar versões novas.
+
+## App Android
+
+O mesmo quiz também é distribuído como app Android (Capacitor), em `android/`. O tablet instala o APK uma única vez:
+
+```text
+https://github.com/jameshllsng/jamquest/releases/latest/download/faceres-quiz.apk
+```
+
+Depois disso, o app se atualiza sozinho:
+
+- O build do Netlify publica `/app-update/manifest.json` e um zip com o quiz (`pnpm build:update`).
+- Ao abrir com internet, o app compara a versão do manifest com a sua, baixa a nova em segundo plano e troca na tela inicial, nunca durante uma rodada. Se a nova versão falhar ao abrir, volta para a anterior.
+- As perguntas incluídas no app seguem a mesma regra de troca descrita acima.
+
+Um APK novo só é necessário quando a parte nativa muda (plugins, ícone, permissões, `capacitor.config.ts`). Nesse caso:
+
+1. Aumente a versão em `package.json` e em `src/distributions/faceres/config.ts`.
+2. Envie para a `main` e crie a tag `quiz-v<versão>` (ex.: `git tag quiz-v1.2.0 && git push origin quiz-v1.2.0`).
+3. O GitHub Actions (`.github/workflows/android.yml`) gera o APK assinado e publica uma Release.
+4. No tablet, abra o link acima e instale por cima do app atual. Os dados são mantidos.
+
+A chave de assinatura fica nos secrets do repositório e precisa estar guardada fora dele: sem ela, o tablet não aceita APKs novos.
+
+Para mexer na parte nativa localmente (requer Android Studio): `pnpm android:sync` e abra `android/` no Android Studio.

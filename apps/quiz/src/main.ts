@@ -2,6 +2,11 @@ import './style.css'
 import { configureDatabase, openDatabase } from './db/database'
 import { distributionConfig } from './distributions/faceres/config'
 import bundledQuestions from './distributions/faceres/questions.json'
+import {
+  applyReadyUpdate,
+  isNativeApp,
+  startNativeUpdates,
+} from './native/updater'
 import { readQuestionFile } from '@jamquest/core'
 import {
   getActiveQuestionCount,
@@ -124,7 +129,8 @@ function renderScoreBar(
 }
 
 function renderFullscreenButton(): string {
-  if (!document.fullscreenEnabled) {
+  // The Android app is always full screen.
+  if (isNativeApp() || !document.fullscreenEnabled) {
     return ''
   }
 
@@ -341,6 +347,11 @@ function describeQuestionSource(
 }
 
 async function renderRoundStart(): Promise<void> {
+  // A downloaded app update is applied here, never during a round.
+  if (await applyReadyUpdate()) {
+    return
+  }
+
   const syncNotice = await applyBundledQuestions()
   const [
     defaultRoundName,
@@ -1060,6 +1071,11 @@ function renderScoreConfirmation(
 
 async function initializeApplication(): Promise<void> {
   await openDatabase()
+  startNativeUpdates({
+    currentVersion: distributionConfig.version,
+    manifestUrl: distributionConfig.nativeApp.updateManifestUrl,
+    isStartScreen: () => appRoot.querySelector('.round-start') !== null,
+  })
   const activeRound = await getActiveRound()
 
   if (activeRound) {

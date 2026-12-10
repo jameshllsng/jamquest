@@ -1,6 +1,7 @@
 # FACERES Quiz (apps/quiz) deploy settings. These override the Netlify UI.
+# The build also publishes /app-update/: live updates for the Android app.
 [build]
-  command = "pnpm --filter @jamquest/quiz build"
+  command = "pnpm --filter @jamquest/quiz build && pnpm --filter @jamquest/quiz build:update"
   publish = "apps/quiz/dist"
 
 # Always revalidate the service worker and the app shell so new versions
@@ -19,3 +20,16 @@
   for = "/manifest.webmanifest"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Android app live updates: the manifest is read by the app (fetch from
+# https://localhost, hence CORS) and must never be cached.
+[[headers]]
+  for = "/app-update/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/app-update/manifest.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Access-Control-Allow-Origin = "*"

@@ -14,6 +14,10 @@ export interface DistributionConfig {
     primarySoft: string
     accent: string
   }
+  /** Android app (Capacitor): where it looks for live updates. */
+  nativeApp: {
+    updateManifestUrl: string
+  }
   pwa: {
     description: string
     icon: string

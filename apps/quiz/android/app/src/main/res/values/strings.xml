@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FACERES Quiz</string>
+    <string name="title_activity_main">FACERES Quiz</string>
+    <string name="package_name">com.jamsoftwares.jamquest.faceres</string>
+    <string name="custom_url_scheme">com.jamsoftwares.jamquest.faceres</string>
+</resources>
