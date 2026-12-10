@@ -1,0 +1,36 @@
+# Supabase pauses free projects after 7 days without activity. This job
+# makes the database answer a real query twice a week so it never pauses.
+#
+# It calls get_published_questions with a code that is never valid: the
+# database checks it and answers with error 28000, which proves it is up,
+# without needing any secret. The URL and publishable key are public.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Mondays and Thursdays at 09:17 UTC.
+    - cron: '17 9 * * 1,4'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database
+        env:
+          SUPABASE_URL: https://yyronxbpzhrhzfqpjpsh.supabase.co
+          SUPABASE_KEY: sb_publishable_SFawFpTjuAT_ag4Jm4WCaA_U0HogQw6
+        run: |
+          body=$(curl -sS --retry 3 --retry-delay 20 --max-time 60 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/get_published_questions" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H 'Content-Type: application/json' \
+            -d '{"p_distribution":"keep-alive","p_access_code":"keep-alive"}')
+          echo "$body"
+          echo "$body" | grep -q '"28000"' || {
+            echo '::error::Supabase did not answer as expected (paused or down?)'
+            exit 1
+          }
